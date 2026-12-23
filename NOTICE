@@ -1,0 +1,22 @@
+Padros Animation Engine
+
+NoCodeHack Animation Engine'in (https://github.com/nocodehack/animation-engine,
+commit 6f317821e63c1afcaac873d3973aebe5cab3b87d) Rust ve wgpu ile yeniden yazımıdır.
+Karakter iskeleti, mekân ölçüleri, gölgelendirici formülleri, ses tarifleri ve ölçüm
+eşikleri ondan uyarlanmış; kod Rust ve WGSL olarak yeniden yazılmıştır.
+
+Bu yeniden yazım GPL-3.0-or-later ile lisanslıdır (LICENSE). Özgün motordan uyarlanan
+kısımların Apache License 2.0 metni LICENSE-APACHE dosyasındadır; aşağıdaki özgün
+bildirimde geçen "LICENSE" o metni anlatır.
+
+Özgün bildirim:
+
+  NoCodeHack Animation Engine
+  Created by NoCodeHack (https://www.youtube.com/@nocodehack)
+
+  This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+  Redistributions of the engine or skill must keep this NOTICE file.
+  Shorts made with the engine belong to their makers; no credit is required.
+
+Altyazı yazı tipi assets/Fredoka.ttf, The Fredoka Project Authors'a aittir ve
+SIL Open Font License 1.1 ile lisanslıdır (assets/OFL.txt).

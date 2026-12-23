@@ -1,0 +1,32 @@
+[package]
+name = "padros-animation-engine"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Hikâyeden 9:16 çizgi film: Rust ve wgpu ile yazılmış animasyon motoru"
+
+[lib]
+name = "pae"
+
+[[bin]]
+name = "pae"
+path = "src/main.rs"
+
+[dependencies]
+ab_glyph = "0.2.33"
+anyhow = "1"
+base64 = "0.22"
+bytemuck = { version = "1", features = ["derive"] }
+clap = { version = "4", features = ["derive"] }
+glam = "0.34"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+pollster = "1"
+rayon = "1"
+rhai = { version = "1", features = ["sync"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "3", features = ["json"] }
+wgpu = "31.0.1"
+
+[profile.release]
+incremental = true
