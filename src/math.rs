@@ -108,6 +108,8 @@ const STEP: f64 = 0.002;
 #[derive(Clone, Debug)]
 pub struct Path<const N: usize> {
     start: f64,
+    /// Değerler ilk anahtara göre tutulur; merkezden uzak sahnelerde türevler hassas kalır.
+    base: [f64; N],
     y: Vec<[f64; N]>,
     m: Vec<[f64; N]>,
 }
@@ -124,10 +126,11 @@ impl<const N: usize> Path<N> {
         let total: f64 = kernel.iter().sum();
         kernel.iter_mut().for_each(|k| *k /= total);
 
+        let base = keys[0].1;
         let mut y = vec![[0.0; N]; n];
         let mut m = vec![[0.0; N]; n];
         for c in 0..N {
-            let curve = Pchip::new(&x, &keys.iter().map(|k| k.1[c]).collect::<Vec<_>>());
+            let curve = Pchip::new(&x, &keys.iter().map(|k| k.1[c] - base[c]).collect::<Vec<_>>());
             let raw: Vec<f64> = (0..n).map(|i| curve.at((start + i as f64 * STEP).clamp(first, last))).collect();
             for (i, row) in y.iter_mut().enumerate() {
                 row[c] = kernel
@@ -154,7 +157,7 @@ impl<const N: usize> Path<N> {
                 m[i][c] = (rhs[i] - m[i + 1][c]) / diag[i];
             }
         }
-        Self { start, y, m }
+        Self { start, base, y, m }
     }
     /// `order` 0 konum, 1 hız, 2 ivme, 3 sarsım.
     pub fn at(&self, t: f64, order: u8) -> [f64; N] {
@@ -166,7 +169,7 @@ impl<const N: usize> Path<N> {
         std::array::from_fn(|c| {
             let (y0, y1, m0, m1) = (self.y[i][c], self.y[i + 1][c], self.m[i][c], self.m[i + 1][c]);
             match order {
-                0 => a * y0 + b * y1 + ((a * a * a - a) * m0 + (b * b * b - b) * m1) * h * h / 6.0,
+                0 => self.base[c] + a * y0 + b * y1 + ((a * a * a - a) * m0 + (b * b * b - b) * m1) * h * h / 6.0,
                 1 => (y1 - y0) / h + ((3.0 * b * b - 1.0) * m1 - (3.0 * a * a - 1.0) * m0) * h / 6.0,
                 2 => a * m0 + b * m1,
                 _ => (m1 - m0) / h,

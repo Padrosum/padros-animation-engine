@@ -129,3 +129,14 @@ fn slip_is_detected() {
         }) > 2.0
     );
 }
+
+/// Düz kamera, sahne merkezden uzakta kurulsa da "sarsıntılı" ölçülmemeli.
+#[test]
+fn distant_camera_is_not_noisy() {
+    let key =
+        |t: f64, z: f64| Key { t, eye: v(914.3 + 0.1 * t, 2.0, z), aim: v(914.0, 2.2, -1.5), fov: 50.0, bank: 0.0 };
+    let shot =
+        Shot::new(ShotDesc { name: "a".into(), keys: vec![key(-3.0, 9.0), key(5.0, 7.9)], ..Default::default() });
+    let m = shot.unwrap().metrics(&(0..60).map(|i| i as f64 / 30.0).collect::<Vec<_>>());
+    assert!(m.jerk < 1e-3 && m.isolated_jerk_pct < 5.0, "{m:?}");
+}
